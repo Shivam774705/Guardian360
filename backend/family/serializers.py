@@ -26,3 +26,6 @@ class FamilyInviteSerializer(serializers.ModelSerializer):
         model = FamilyInvite
         fields = ['id', 'family', 'email', 'status', 'created_at', 'expires_at']
         read_only_fields = ['status', 'expires_at']
+
+class InviteMemberSerializer(serializers.Serializer):
+    email = serializers.EmailField()

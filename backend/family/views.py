@@ -2,7 +2,8 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from .models import Family, FamilyMember, FamilyInvite
-from .serializers import FamilySerializer, FamilyMemberSerializer, FamilyInviteSerializer
+from .serializers import FamilySerializer, FamilyMemberSerializer, FamilyInviteSerializer, InviteMemberSerializer
+from drf_spectacular.utils import extend_schema
 from django.utils.timezone import now
 from datetime import timedelta
 import uuid
@@ -31,6 +32,7 @@ class FamilyViewSet(viewsets.ModelViewSet):
         serializer = FamilyMemberSerializer(members, many=True)
         return Response(serializer.data)
 
+    @extend_schema(request=InviteMemberSerializer, responses=FamilyInviteSerializer)
     @action(detail=True, methods=['post'])
     def invite(self, request, pk=None):
         family = self.get_object()
@@ -39,9 +41,19 @@ class FamilyViewSet(viewsets.ModelViewSet):
         if not FamilyMember.objects.filter(family=family, user=request.user, role='Admin').exists():
             return Response({'error': 'Only Admins can invite members.'}, status=status.HTTP_403_FORBIDDEN)
             
-        email = request.data.get('email')
-        if not email:
-            return Response({'error': 'Email is required.'}, status=status.HTTP_400_BAD_REQUEST)
+        serializer = InviteMemberSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+            
+        email = serializer.validated_data['email']
+        
+        # Prevent inviting users who are already family members
+        if FamilyMember.objects.filter(family=family, user__email=email).exists():
+            return Response({'error': 'User is already a family member.'}, status=status.HTTP_400_BAD_REQUEST)
+            
+        # Prevent duplicate pending invites
+        if FamilyInvite.objects.filter(family=family, email=email, status='Pending').exists():
+            return Response({'error': 'A pending invite already exists for this email.'}, status=status.HTTP_400_BAD_REQUEST)
             
         invite = FamilyInvite.objects.create(
             family=family,
@@ -51,5 +63,5 @@ class FamilyViewSet(viewsets.ModelViewSet):
             expires_at=now() + timedelta(days=7)
         )
         
-        serializer = FamilyInviteSerializer(invite)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+        response_serializer = FamilyInviteSerializer(invite)
+        return Response(response_serializer.data, status=status.HTTP_201_CREATED)

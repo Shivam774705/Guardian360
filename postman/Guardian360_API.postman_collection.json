@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "Guardian360 API",
+    "description": "API collection for Guardian360 Backend v0.1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "auth", "register", "" ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"access_token\", jsonData.access);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "auth", "login", "" ]
+            }
+          }
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"<refresh_token_here>\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/refresh/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "auth", "refresh", "" ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Family",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Family\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/family/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "" ]
+            }
+          }
+        },
+        {
+          "name": "List",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/family/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "" ]
+            }
+          }
+        },
+        {
+          "name": "Get",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/family/{{family_id}}/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "{{family_id}}", "" ]
+            }
+          }
+        },
+        {
+          "name": "PUT",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Family Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/family/{{family_id}}/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "{{family_id}}", "" ]
+            }
+          }
+        },
+        {
+          "name": "PATCH",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Patched Family Name\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/family/{{family_id}}/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "{{family_id}}", "" ]
+            }
+          }
+        },
+        {
+          "name": "Members",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/family/{{family_id}}/members/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "{{family_id}}", "members", "" ]
+            }
+          }
+        },
+        {
+          "name": "Invite",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"invitee@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/family/{{family_id}}/invite/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "{{family_id}}", "invite", "" ]
+            }
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [ { "key": "token", "value": "{{access_token}}", "type": "string" } ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/family/{{family_id}}/",
+              "host": [ "{{base_url}}" ],
+              "path": [ "api", "family", "{{family_id}}", "" ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "family_id",
+      "value": "<uuid_here>",
+      "type": "string"
+    }
+  ]
+}
