@@ -1,0 +1,1144 @@
+I think this is a good point to **freeze the architecture**. Once you start coding, avoid changing the tech stack unless you hit a real blocker. As a solo developer, consistency will save you far more time than constantly switching tools.
+
+# Guardian360 v1.0
+
+## Family Safety & Anti-Theft Platform
+
+---
+
+# 🎯 Goal
+
+A private Family Safety Platform for 10–15 Android devices.
+
+The project focuses on:
+
+* Live Location
+* Family Monitoring
+* Anti-Theft Detection
+* Device Health
+* AI Behaviour Analysis
+* Emergency SOS
+
+This is **NOT** a spyware application. It is intended for phones owned by your family members who have agreed to install the app and share their location.
+
+---
+
+# Final Tech Stack
+
+## Frontend
+
+* React 19
+* Vite
+* React Router
+* Material UI
+* Axios
+* React Leaflet
+* React Query (TanStack Query)
+* Socket.IO Client (later)
+
+---
+
+## Backend
+
+* Python
+* Django
+* Django REST Framework
+* Django Channels (later)
+* JWT Authentication
+* Celery (later)
+* Redis (later)
+
+---
+
+## Database
+
+**MySQL**
+
+Reason:
+
+* You already know it.
+* Easy deployment.
+* Plenty of documentation.
+
+---
+
+## Mobile
+
+Android Native
+
+Language
+
+**Kotlin**
+
+Reason
+
+* Direct Android APIs
+* Better background services
+* Better battery optimization
+* Best documentation
+
+---
+
+## Notification
+
+Firebase Cloud Messaging (FCM)
+
+---
+
+## Maps
+
+OpenStreetMap
+
+React Leaflet
+
+---
+
+## Hosting
+
+### Frontend
+
+✅ Vercel
+
+---
+
+### Backend
+
+**Development**
+
+* Localhost
+
+**Production**
+
+* Render
+
+Reason:
+
+* Django works well on Render.
+* Easier than managing your own VPS initially.
+
+(You *can* deploy static React sites on Vercel and your Django API on Render.)
+
+---
+
+### Database
+
+For production, consider a managed MySQL provider such as PlanetScale, Railway, Aiven, or another host you trust. Render's managed database offering may not match your preference for MySQL, so choose a provider that supports it well.
+
+---
+
+### Storage
+
+Cloudinary
+
+(for future image upload)
+
+---
+
+# Version Control
+
+Git
+
+GitHub
+
+---
+
+# API Documentation
+
+Swagger
+
+(drF Spectacular)
+
+---
+
+# Authentication
+
+JWT
+
+Refresh Token
+
+---
+
+# Real-Time
+
+Phase 1
+
+REST API
+
+↓
+
+Phase 2
+
+WebSocket
+
+(Django Channels)
+
+---
+
+# Development Tools
+
+| Tool            | Purpose         |
+| --------------- | --------------- |
+| VS Code         | Development     |
+| Android Studio  | Android         |
+| MySQL Workbench | Database        |
+| Git             | Version Control |
+| GitHub          | Repository      |
+| Postman         | API Testing     |
+
+---
+
+# Backend Libraries
+
+* Django
+* DRF
+* Simple JWT
+* drf-spectacular
+* Pillow
+* Celery *(later)*
+* Redis *(later)*
+
+---
+
+# Frontend Libraries
+
+* React
+* Axios
+* React Router
+* Material UI
+* React Query
+* React Leaflet
+* Chart.js
+
+---
+
+# Android Libraries
+
+* Retrofit
+* Room
+* WorkManager
+* Fused Location Provider
+* Firebase Messaging
+* Coroutines
+
+---
+
+# Final Features
+
+---
+
+## Authentication
+
+- [x] Register
+  - [x] Build
+  - [x] Test
+  - [x] Deploy
+
+- [x] Login
+  - [x] Build
+  - [x] Test
+  - [x] Deploy
+
+- [x] JWT
+  - [x] Build
+  - [x] Test
+  - [x] Deploy
+
+- [x] Forgot Password
+  - [x] Build
+  - [x] Test
+  - [x] Deploy
+
+- [x] Change Password
+  - [x] Build
+  - [x] Test
+  - [x] Deploy
+
+---
+
+## Family
+
+- [ ] Create Family
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Invite Member
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Accept Invite
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Remove Member
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Roles
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Admin
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Member
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Device Registration
+
+- [ ] Device Model
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Manufacturer
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Android Version
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Android ID
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Battery
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Storage
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] RAM
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Live Tracking
+
+- [ ] Live GPS
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Speed
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Accuracy
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Movement
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Last Seen
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Offline Cache
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Location History
+
+- [ ] Today
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Yesterday
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Week
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Month
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Replay Route
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Map
+
+- [ ] Live Marker
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] History
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Search
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Member Filter
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Battery
+
+- [ ] Percentage
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Charging
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Temperature (if supported)
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Battery History
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Device Status
+
+- [ ] Internet
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Mobile Network
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Wi-Fi
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Hotspot
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] GPS
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Screen
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Storage
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] RAM
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Alerts
+
+- [ ] Battery Low
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Offline
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Online
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] GPS OFF
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] SIM Changed (where detectable)
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Phone Restart
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Geofence
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] SOS
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Timeline
+
+- [ ] Every Event
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Location
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Restart
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Offline
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Online
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Battery
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] GPS
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] SIM
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## SOS
+
+- [ ] Emergency Button
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Emergency Notification
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Live Location
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Battery
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Time
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Geofence
+
+- [ ] Home
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Village
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] School
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Hospital
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Farm
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Market
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Custom
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Analytics
+
+- [ ] Distance
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Travel Time
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Battery
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Movement
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Internet
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Guardian AI
+
+- [ ] Routine Detection
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Abnormal Route
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Offline Detection
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Night Movement
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Risk Score
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Dashboard
+
+- [ ] Map
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Members
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Alerts
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Analytics
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Timeline
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Settings
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+## Admin Panel
+
+- [ ] Manage Members
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Devices
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Alerts
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Logs
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Analytics
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+- [ ] Settings
+  - [ ] Build
+  - [ ] Test
+  - [ ] Deploy
+
+---
+
+# Features Deferred (v2)
+
+* Voice Assistant
+* Vehicle Tracking
+* Wear OS
+* Crash Detection
+* Fall Detection
+* Bluetooth Tracker Integration
+
+---
+
+# Android Limitations
+
+Cannot
+
+❌ Track powered-off phone.
+
+❌ Track after factory reset.
+
+❌ Enable GPS automatically.
+
+❌ Prevent all factory resets.
+
+❌ Track any phone by IMEI.
+
+Design the app around these constraints.
+
+---
+
+# Testing Stack
+
+## Backend
+
+* Pytest
+* Django Test Framework
+* Postman
+
+---
+
+## Frontend
+
+* Playwright
+
+---
+
+## Android
+
+* Android Emulator
+* Physical Phones
+* Espresso
+
+---
+
+## Load Testing
+
+* Locust
+
+---
+
+## Security
+
+* OWASP ZAP
+
+---
+
+## Monitoring
+
+* Sentry
+
+---
+
+## CI/CD
+
+* GitHub Actions
+
+---
+
+# Development Roadmap
+
+## Phase 0 – Planning (1 week)
+
+Deliverables:
+
+* Requirements document
+* Wireframes
+* Database schema
+* API design
+* GitHub repository
+* Project board (GitHub Projects or Trello)
+
+**Testing**
+
+* Review schema and API contracts before coding.
+
+---
+
+## Phase 1 – Backend Foundation (2 weeks)
+
+Build:
+
+* Django project
+* JWT authentication
+* User APIs
+* Family APIs
+* Device registration APIs
+* Swagger docs
+
+**Testing**
+
+* Unit tests with Django Test Framework/Pytest.
+* Manual API tests in Postman.
+* Keep a Postman collection under version control.
+
+---
+
+## Phase 2 – React Dashboard (2 weeks)
+
+Build:
+
+* Authentication screens
+* Member management
+* Dashboard layout
+* Alerts page
+* Timeline page
+* Map placeholder
+
+**Testing**
+
+* Playwright:
+
+  * Login flow
+  * Navigation
+  * Protected routes
+  * Logout
+  * Error states
+
+---
+
+## Phase 3 – Android MVP (3–4 weeks)
+
+Build:
+
+* Login
+* Device registration
+* Background service
+* Location upload
+* Battery upload
+* Network upload
+
+**Testing**
+
+* Android Emulator
+* 1 physical phone
+* Verify API communication
+* Test permission denial and recovery
+
+---
+
+## Phase 4 – Integration (2 weeks)
+
+Connect:
+
+* Android → Django
+* Django → MySQL
+* React → Django
+
+**Testing**
+
+* End-to-end:
+
+  * Login
+  * Register device
+  * Send location
+  * Display location on dashboard
+  * Verify history
+
+---
+
+## Phase 5 – Maps & History (2 weeks)
+
+Build:
+
+* OpenStreetMap
+* Live markers
+* Route history
+* Playback
+
+**Testing**
+
+* Emulator with mock GPS
+* Real-world walks/drives
+* Verify stored coordinates
+
+---
+
+## Phase 6 – Alerts & Notifications (2 weeks)
+
+Build:
+
+* Low battery
+* GPS disabled
+* Offline
+* Online
+* SOS
+* Geofence
+
+Integrate:
+
+* Firebase Cloud Messaging
+
+**Testing**
+
+* Trigger each alert manually.
+* Confirm notification delivery.
+* Verify alert history.
+
+---
+
+## Phase 7 – Background Reliability (2 weeks)
+
+Build:
+
+* Auto-start after reboot
+* Offline cache
+* Retry uploads
+* Background sync
+
+**Testing**
+
+* Reboot phone
+* Toggle airplane mode
+* Lose/regain network
+* Battery optimization scenarios (test on multiple manufacturers)
+
+---
+
+## Phase 8 – Real-Time (1–2 weeks)
+
+Build:
+
+* Django Channels
+* Live dashboard updates
+
+**Testing**
+
+* Two browser sessions
+* Multiple phones
+* Verify instant updates
+
+---
+
+## Phase 9 – Guardian AI (2–3 weeks)
+
+Build:
+
+* Routine detection
+* Risk scoring
+* Behavioral summaries
+
+**Testing**
+
+* Feed historical data
+* Validate expected alerts
+* Review false positives
+
+---
+
+## Phase 10 – Performance & Security (1–2 weeks)
+
+Performance:
+
+* Locust (simulate multiple devices)
+* Optimize slow queries
+* Add database indexes
+
+Security:
+
+* OWASP ZAP
+* Verify JWT handling
+* Rate limiting
+* Input validation
+
+---
+
+## Phase 11 – Production Deployment (1 week)
+
+Deploy:
+
+* React → Vercel
+* Django → Render
+* MySQL → Managed provider
+* FCM → Firebase
+
+Monitoring:
+
+* Sentry
+* Logging
+* Health checks
+
+**Testing**
+
+* Smoke test production.
+* Verify HTTPS.
+* Test notifications.
+* Test location updates from multiple real devices.
+
+---
+
+# Recommended Folder Structure
+
+```text
+guardian360/
+│
+├── android-app/
+├── backend/
+│   ├── accounts/
+│   ├── family/
+│   ├── devices/
+│   ├── location/
+│   ├── alerts/
+│   ├── analytics/
+│   ├── ai/
+│   └── api/
+│
+├── frontend/
+│   ├── dashboard/
+│   ├── map/
+│   ├── members/
+│   ├── alerts/
+│   ├── timeline/
+│   ├── analytics/
+│   └── settings/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api.md
+│   ├── database.md
+│   ├── testing.md
+│   └── deployment.md
+│
+├── postman/
+├── playwright/
+├── tests/
+└── .github/workflows/
+```
+
+---
+
+# Milestones
+
+* **v0.1:** Authentication + Family Management
+* **v0.2:** Device Registration + Location Upload
+* **v0.3:** Live Map + Timeline
+* **v0.4:** Alerts + Notifications
+* **v0.5:** Background Reliability
+* **v0.6:** Real-Time Dashboard
+* **v0.7:** AI Analysis
+* **v1.0:** Production Release
+
+---
+
+## Final Advice
+
+As a solo developer, your biggest risk isn't the technology—it's trying to build everything at once.
+
+A good rule for Guardian360 is:
+
+* **Every feature should be complete before you start the next one.**
+* **Every phase should end with tests passing and a working deployment.**
+* **Keep the backend deployed on Render and the frontend on Vercel from the early stages**, so you're continuously testing a production-like environment rather than waiting until the end.
+
+That approach will give you a stable, maintainable project and a much stronger portfolio than trying to build all the advanced features before verifying the basics.
